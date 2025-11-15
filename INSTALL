@@ -1,0 +1,154 @@
+INSTALLATION INSTRUCTIONS
+=========================
+
+This project requires a CUDA-capable GPU and the NVIDIA CUDA Toolkit installed.
+
+Prerequisites
+-------------
+
+1. NVIDIA GPU with CUDA support (Compute Capability 3.5 or higher)
+   Check your GPU at: https://developer.nvidia.com/cuda-gpus
+
+2. NVIDIA CUDA Toolkit (version 10.0 or higher recommended)
+   Download from: https://developer.nvidia.com/cuda-downloads
+
+3. C++ compiler (g++ on Linux, Visual Studio on Windows)
+
+4. Make utility (Linux/Mac) or Visual Studio (Windows)
+
+
+Linux Installation
+------------------
+
+1. Install CUDA Toolkit:
+
+   Ubuntu/Debian:
+   ```
+   wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/cuda-keyring_1.0-1_all.deb
+   sudo dpkg -i cuda-keyring_1.0-1_all.deb
+   sudo apt-get update
+   sudo apt-get install cuda
+   ```
+
+   Fedora/RHEL:
+   ```
+   sudo dnf config-manager --add-repo https://developer.download.nvidia.com/compute/cuda/repos/fedora37/x86_64/cuda-fedora37.repo
+   sudo dnf install cuda
+   ```
+
+2. Set up environment variables (add to ~/.bashrc or ~/.zshrc):
+   ```
+   export PATH=/usr/local/cuda/bin:$PATH
+   export LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH
+   ```
+
+3. Install build tools:
+   ```
+   sudo apt-get install build-essential  # Ubuntu/Debian
+   sudo dnf install gcc gcc-c++ make     # Fedora/RHEL
+   ```
+
+4. Clone this repository:
+   ```
+   git clone <repository-url>
+   cd CUDAatScaleForTheEnterpriseCourseProjectTemplate
+   ```
+
+5. Build the project:
+   ```
+   make
+   ```
+
+6. Run the program:
+   ```
+   make run
+   ```
+
+
+Windows Installation
+--------------------
+
+1. Install Visual Studio (2017 or later)
+   Download from: https://visualstudio.microsoft.com/
+
+2. Install CUDA Toolkit:
+   Download and run the installer from:
+   https://developer.nvidia.com/cuda-downloads
+
+   The installer will automatically integrate with Visual Studio.
+
+3. Clone this repository or download the ZIP file
+
+4. Open the solution file (.sln) in Visual Studio
+   (If no .sln file exists, you'll need to create a CUDA project and add the source files)
+
+5. Build the project (Ctrl+Shift+B)
+
+6. Run the program (F5 or Ctrl+F5)
+
+
+Verifying Installation
+----------------------
+
+After installation, verify CUDA is working:
+
+```
+nvcc --version
+```
+
+This should display the CUDA compiler version.
+
+To check your GPU:
+
+```
+nvidia-smi
+```
+
+This should show your NVIDIA GPU and driver information.
+
+
+Troubleshooting
+---------------
+
+1. "nvcc: command not found"
+   - Make sure CUDA bin directory is in your PATH
+   - Try: export PATH=/usr/local/cuda/bin:$PATH
+
+2. "cannot find -lcudart"
+   - Make sure CUDA lib directory is in your LD_LIBRARY_PATH
+   - Try: export LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH
+
+3. "no CUDA-capable device is detected"
+   - Verify your GPU is CUDA-capable
+   - Check if NVIDIA driver is installed: nvidia-smi
+   - Update NVIDIA driver if needed
+
+4. Build errors with NPP library (for imageRotationNPP)
+   - The imageRotationNPP program requires NPP libraries
+   - These are included with CUDA Toolkit
+   - If still having issues, build only the main program:
+     make bin/imageBlurCUDA
+
+
+No GPU Available?
+-----------------
+
+If you don't have a CUDA-capable GPU but want to explore the code:
+
+1. The source code can still be viewed and studied
+2. You can modify the code and test it on a cloud GPU instance:
+   - Google Colab (free): https://colab.research.google.com/
+   - AWS EC2 GPU instances
+   - Azure GPU VMs
+   - Lambda Labs GPU cloud
+
+3. The program logic and structure demonstrate proper CUDA programming
+   practices even without execution.
+
+
+For More Help
+-------------
+
+- CUDA Installation Guide: https://docs.nvidia.com/cuda/cuda-installation-guide-linux/
+- CUDA Quick Start Guide: https://docs.nvidia.com/cuda/cuda-quick-start-guide/
+- CUDA Samples: https://github.com/NVIDIA/cuda-samples
